@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: user-input
+  namespace: jupyter-ns
+data:
+  first_name: Harshal
+  last_name: Kathar
+  street: MainRoad
+  city: Pune
+  state: Maharashtra

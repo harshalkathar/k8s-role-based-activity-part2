@@ -1,0 +1,46 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: user-job
+  namespace: jupyter-ns
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      containers:
+      - name: user-job
+        image: harshal1098/user-job:1.0
+        args:
+          - "--first_name=$(FIRST_NAME)"
+          - "--last_name=$(LAST_NAME)"
+          - "--street=$(STREET)"
+          - "--city=$(CITY)"
+          - "--state=$(STATE)"
+        env:
+        - name: FIRST_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: user-input
+              key: first_name
+        - name: LAST_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: user-input
+              key: last_name
+        - name: STREET
+          valueFrom:
+            configMapKeyRef:
+              name: user-input
+              key: street
+        - name: CITY
+          valueFrom:
+            configMapKeyRef:
+              name: user-input
+              key: city
+        - name: STATE
+          valueFrom:
+            configMapKeyRef:
+              name: user-input
+              key: state
+      restartPolicy: Never
+
